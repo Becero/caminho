@@ -181,6 +181,59 @@ async function initSupportMap() {
   });
 }
 
+function normalizeKey(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function buildPhotoIndex(points) {
+  const entries = points
+    .map((point) => {
+      const key = normalizeKey(point.name);
+      return key && point.photo ? [key, point.photo] : null;
+    })
+    .filter(Boolean);
+  return new Map(entries);
+}
+
+function resolvePartnerPhoto(partner, photoIndex) {
+  if (partner.photo) return partner.photo;
+  const cleanedName = partner.name.replace(/\(.*?\)/g, "").trim();
+  const key = normalizeKey(cleanedName);
+  if (!key) {
+    return "https://placehold.co/640x400/ece4d8/3f3a33?text=Parceiro";
+  }
+  if (photoIndex.has(key)) return photoIndex.get(key);
+  for (const [indexKey, photo] of photoIndex.entries()) {
+    if (key.includes(indexKey) || indexKey.includes(key)) return photo;
+  }
+  return `https://placehold.co/640x400/ece4d8/3f3a33?text=${encodeURIComponent(
+    cleanedName
+  )}`;
+}
+
+let partnersWithPhotoCache = null;
+
+async function getPartnersWithPhotos() {
+  if (partnersWithPhotoCache) return partnersWithPhotoCache;
+  partnersWithPhotoCache = (async () => {
+    const [partners, points] = await Promise.all([
+      fetchJson("./data/parceiros.json"),
+      fetchJson("./data/pontos_mapa.json").catch(() => []),
+    ]);
+    const photoIndex = buildPhotoIndex(points);
+    return partners.map((partner) => ({
+      ...partner,
+      photo: resolvePartnerPhoto(partner, photoIndex),
+    }));
+  })();
+  return partnersWithPhotoCache;
+}
+
 function partnerCardTemplate(partner) {
   const whatsappButton = partner.whatsapp
     ? `<a class="link-btn whatsapp" href="https://wa.me/${escapeHtml(
@@ -204,6 +257,12 @@ function partnerCardTemplate(partner) {
 
   return `
     <article class="card partner-card">
+      <img
+        class="partner-photo"
+        src="${escapeHtml(partner.photo)}"
+        alt="Foto de ${escapeHtml(partner.name)}"
+        loading="lazy"
+      />
       <span class="tag">${escapeHtml(partner.category)}</span>
       <h3>${escapeHtml(partner.name)}</h3>
       <p class="partner-meta">${escapeHtml(partner.address)}</p>
@@ -222,15 +281,78 @@ function partnerCardTemplate(partner) {
   `;
 }
 
+function renderPartnerCarousel(host, partners) {
+  if (!host) return;
+  if (!partners.length) {
+    host.innerHTML =
+      '<article class="card"><p>Nenhum parceiro disponível nesta categoria.</p></article>';
+    return;
+  }
+
+  const cards = partners
+    .map(
+      (partner) =>
+        `<div class="carousel-item">${partnerCardTemplate(partner)}</div>`
+    )
+    .join("");
+
+  host.innerHTML = `
+    <div class="cards-carousel" data-carousel>
+      <button
+        class="carousel-arrow prev"
+        type="button"
+        aria-label="Ver cards anteriores"
+      >
+        <
+      </button>
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          ${cards}
+        </div>
+      </div>
+      <button
+        class="carousel-arrow next"
+        type="button"
+        aria-label="Ver próximos cards"
+      >
+        >
+      </button>
+    </div>
+  `;
+
+  const carousel = host.querySelector("[data-carousel]");
+  const viewport = carousel.querySelector(".carousel-viewport");
+  const prevButton = carousel.querySelector(".carousel-arrow.prev");
+  const nextButton = carousel.querySelector(".carousel-arrow.next");
+
+  function updateButtons() {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const hasOverflow = maxScroll > 4;
+    prevButton.hidden = !hasOverflow;
+    nextButton.hidden = !hasOverflow;
+    prevButton.disabled = !hasOverflow || viewport.scrollLeft <= 2;
+    nextButton.disabled = !hasOverflow || viewport.scrollLeft >= maxScroll - 2;
+  }
+
+  prevButton.addEventListener("click", () => {
+    viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" });
+  });
+  nextButton.addEventListener("click", () => {
+    viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" });
+  });
+  viewport.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons, { passive: true });
+  requestAnimationFrame(updateButtons);
+}
+
 async function renderHomePartners() {
   const host = document.querySelector("#partner-highlights");
   if (!host) return;
-  const partners = await fetchJson("./data/parceiros.json");
-  host.innerHTML = partners
+  const partners = await getPartnersWithPhotos();
+  const highlights = partners
     .filter((partner) => partner.segment === "hospedagem")
-    .slice(0, 6)
-    .map(partnerCardTemplate)
-    .join("");
+    .slice(0, 8);
+  renderPartnerCarousel(host, highlights);
 }
 
 async function renderListingPage() {
@@ -238,7 +360,7 @@ async function renderListingPage() {
   if (!host) return;
 
   const segment = host.dataset.segment;
-  const partners = await fetchJson("./data/parceiros.json");
+  const partners = await getPartnersWithPhotos();
   const items = partners.filter((partner) => partner.segment === segment);
   const filterRow = document.querySelector("#listing-filters");
   const categories = ["todos", ...new Set(items.map((item) => item.category))];
@@ -248,7 +370,7 @@ async function renderListingPage() {
       category === "todos"
         ? items
         : items.filter((item) => item.category === category);
-    host.innerHTML = filtered.map(partnerCardTemplate).join("");
+    renderPartnerCarousel(host, filtered);
   }
 
   if (filterRow) {
