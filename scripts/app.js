@@ -239,43 +239,53 @@ function partnerCardTemplate(partner) {
     ? `<a class="link-btn whatsapp" href="https://wa.me/${escapeHtml(
         partner.whatsapp
       )}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
-    : "";
+    : '<span class="link-btn link-btn--muted">Sem WhatsApp</span>';
 
   const source = partner.sourceUrl
-    ? `<p class="partner-meta">Fonte: <a href="${escapeHtml(
+    ? `<p class="card-text partner-meta partner-source">Fonte: <a href="${escapeHtml(
         partner.sourceUrl
       )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
         partner.sourceLabel || "Referência"
       )}</a></p>`
-    : "";
+    : '<p class="card-text partner-meta partner-source">Fonte: não informada</p>';
 
   const reviewButton = partner.reviewUrl
     ? `<a class="link-btn" href="${escapeHtml(
         partner.reviewUrl
       )}" target="_blank" rel="noopener noreferrer">Avaliações</a>`
-    : "";
+    : '<span class="link-btn link-btn--muted">Sem avaliações</span>';
 
   return `
     <article class="card partner-card">
       <img
-        class="partner-photo"
+        class="card-img-top partner-photo"
         src="${escapeHtml(partner.photo)}"
         alt="Foto de ${escapeHtml(partner.name)}"
         loading="lazy"
       />
-      <span class="tag">${escapeHtml(partner.category)}</span>
-      <h3>${escapeHtml(partner.name)}</h3>
-      <p class="partner-meta">${escapeHtml(partner.address)}</p>
-      <p>${escapeHtml(partner.description)}</p>
-      <p><strong>${escapeHtml(partner.priceRange)}</strong></p>
-      <p class="partner-meta">Avaliação: Nota ${escapeHtml(partner.rating)}</p>
-      ${source}
-      <div class="link-row">
-        ${whatsappButton}
-        ${reviewButton}
-        <a class="link-btn" href="${escapeHtml(
-          partner.mapLink
-        )}" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
+      <div class="card-body partner-card-body">
+        <span class="tag">${escapeHtml(partner.category)}</span>
+        <h3 class="card-title">${escapeHtml(partner.name)}</h3>
+        <p class="card-text partner-meta partner-address">${escapeHtml(
+          partner.address
+        )}</p>
+        <p class="card-text partner-description">${escapeHtml(
+          partner.description
+        )}</p>
+        <p class="card-text partner-price"><strong>${escapeHtml(
+          partner.priceRange
+        )}</strong></p>
+        <p class="card-text partner-meta partner-rating">Avaliação: Nota ${escapeHtml(
+          partner.rating
+        )}</p>
+        ${source}
+        <div class="link-row">
+          ${whatsappButton}
+          ${reviewButton}
+          <a class="link-btn" href="${escapeHtml(
+            partner.mapLink
+          )}" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
+        </div>
       </div>
     </article>
   `;
@@ -283,6 +293,10 @@ function partnerCardTemplate(partner) {
 
 function renderPartnerCarousel(host, partners) {
   if (!host) return;
+  if (host._carouselResizeHandler) {
+    window.removeEventListener("resize", host._carouselResizeHandler);
+    host._carouselResizeHandler = null;
+  }
   if (!partners.length) {
     host.innerHTML =
       '<article class="card"><p>Nenhum parceiro disponível nesta categoria.</p></article>';
@@ -303,7 +317,7 @@ function renderPartnerCarousel(host, partners) {
         type="button"
         aria-label="Ver cards anteriores"
       >
-        <
+        &lt;
       </button>
       <div class="carousel-viewport">
         <div class="carousel-track">
@@ -315,7 +329,7 @@ function renderPartnerCarousel(host, partners) {
         type="button"
         aria-label="Ver próximos cards"
       >
-        >
+        &gt;
       </button>
     </div>
   `;
@@ -328,21 +342,42 @@ function renderPartnerCarousel(host, partners) {
   function updateButtons() {
     const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     const hasOverflow = maxScroll > 4;
+    carousel.classList.toggle("is-static", !hasOverflow);
     prevButton.hidden = !hasOverflow;
     nextButton.hidden = !hasOverflow;
-    prevButton.disabled = !hasOverflow || viewport.scrollLeft <= 2;
-    nextButton.disabled = !hasOverflow || viewport.scrollLeft >= maxScroll - 2;
   }
 
   prevButton.addEventListener("click", () => {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    if (maxScroll <= 4) return;
+    if (viewport.scrollLeft <= 2) {
+      viewport.scrollTo({ left: maxScroll, behavior: "smooth" });
+      return;
+    }
     viewport.scrollBy({ left: -viewport.clientWidth, behavior: "smooth" });
   });
+
   nextButton.addEventListener("click", () => {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    if (maxScroll <= 4) return;
+    if (viewport.scrollLeft >= maxScroll - 2) {
+      viewport.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
     viewport.scrollBy({ left: viewport.clientWidth, behavior: "smooth" });
   });
+
   viewport.addEventListener("scroll", updateButtons, { passive: true });
-  window.addEventListener("resize", updateButtons, { passive: true });
-  requestAnimationFrame(updateButtons);
+  const onResize = () => {
+    updateButtons();
+  };
+  host._carouselResizeHandler = onResize;
+  window.addEventListener("resize", onResize, { passive: true });
+
+  requestAnimationFrame(() => {
+    viewport.scrollTo({ left: 0, behavior: "auto" });
+    updateButtons();
+  });
 }
 
 async function renderHomePartners() {
