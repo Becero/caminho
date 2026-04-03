@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Refúgio Campista",
+    "type": "hospedagem",
+    "lat": -22.6761,
+    "lng": -45.5932,
+    "contact": "(12) 99766-7306",
+    "whatsapp": "5512997667306",
+    "rating": 4.8,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Refugio+Campista",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Refugio+Campista+Campos+do+Jordao"
+  },
+  {
+    "name": "Refúgio dos Peregrinos",
+    "type": "hospedagem",
+    "lat": -22.7273334,
+    "lng": -45.6027385,
+    "contact": "(12) 98143-0305",
+    "whatsapp": "5512981430305",
+    "rating": 4.7,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Refugio+dos+Peregrinos",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Refugio+dos+Peregrinos+Campos+do+Jordao"
+  },
+  {
+    "name": "Pousada Primavera",
+    "type": "hospedagem",
+    "lat": -22.7152547,
+    "lng": -45.5625402,
+    "contact": "(12) 3663-6207",
+    "whatsapp": "5512996767435",
+    "rating": 4.6,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Pousada+Primavera",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Pousada+Primavera+Campos+do+Jordao"
+  },
+  {
+    "name": "Hostel da Montanha",
+    "type": "hospedagem",
+    "lat": -22.7317312,
+    "lng": -45.5809699,
+    "contact": "(12) 99738-7758",
+    "whatsapp": "5512997387758",
+    "rating": 4.5,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Hostel+da+Montanha",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Hostel+da+Montanha+Campos+do+Jordao"
+  },
+  {
+    "name": "Mosteiro de São João",
+    "type": "espiritual",
+    "lat": -22.7383101,
+    "lng": -45.5989124,
+    "contact": "(12) 3673-1060",
+    "whatsapp": "",
+    "rating": 4.9,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Mosteiro+de+Sao+Joao",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Mosteiro+de+Sao+Joao+Campos+do+Jordao"
+  },
+  {
+    "name": "Krokodillo I",
+    "type": "restaurante",
+    "lat": -22.7421,
+    "lng": -45.5853,
+    "contact": "(12) 3663-1996",
+    "whatsapp": "551236631996",
+    "rating": 4.4,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Krokodillo",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Krokodillo+Campos+do+Jordao"
+  },
+  {
+    "name": "Pastelão do Maluf",
+    "type": "restaurante",
+    "lat": -22.7369,
+    "lng": -45.593,
+    "contact": "(12) 3662-1858",
+    "whatsapp": "551236621858",
+    "rating": 4.3,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Pastelao+do+Maluf",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Pastelao+do+Maluf+Campos+do+Jordao"
+  },
+  {
+    "name": "Lanchonete da Aline",
+    "type": "apoio",
+    "lat": -22.6791,
+    "lng": -45.5949,
+    "contact": "(12) 99788-1034",
+    "whatsapp": "5512997881034",
+    "rating": 4.6,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Lanchonete+da+Aline",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Lanchonete+da+Aline+Campos+do+Jordao"
+  },
+  {
+    "name": "Ceza's Restaurante (Ponto de Apoio)",
+    "type": "apoio",
+    "lat": -22.7338407,
+    "lng": -45.5861102,
+    "contact": "(12) 3664-2622",
+    "whatsapp": "551236642622",
+    "rating": 4.6,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Cezas+Ponto+de+Apoio",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cezas+Restaurante+Campos+do+Jordao"
+  },
+  {
+    "name": "Café & Lanchonete Ferraz",
+    "type": "apoio",
+    "lat": -22.7272515,
+    "lng": -45.5844402,
+    "contact": "(12) 99218-8843",
+    "whatsapp": "5512992188843",
+    "rating": 4.4,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Cafe+Ferraz",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Cafe+Lanchonete+Ferraz+Campos+do+Jordao"
+  },
+  {
+    "name": "Bike Ville MTB",
+    "type": "apoio",
+    "lat": -22.7411371,
+    "lng": -45.5918387,
+    "contact": "(12) 3664-3820",
+    "whatsapp": "551236643820",
+    "rating": 4.7,
+    "photo": "https://placehold.co/600x340/ece4d8/3f3a33?text=Bike+Ville+MTB",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Bike+Ville+MTB+Campos+do+Jordao"
+  }
+]

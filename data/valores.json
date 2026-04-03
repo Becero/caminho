@@ -1,0 +1,24 @@
+{
+  "dailyAverage": {
+    "hospedagem": 170,
+    "alimentacao": 95,
+    "extras": 45
+  },
+  "examples": [
+    {
+      "profile": "Econômico",
+      "description": "Hospedagem simples + alimentação básica",
+      "totalPerDay": 220
+    },
+    {
+      "profile": "Conforto moderado",
+      "description": "Pousada + refeições completas",
+      "totalPerDay": 330
+    },
+    {
+      "profile": "Conforto alto",
+      "description": "Hotel + restaurantes turísticos",
+      "totalPerDay": 520
+    }
+  ]
+}

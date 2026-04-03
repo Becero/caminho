@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caminho da Fé em Campos do Jordão | Guia Completo</title>
+    <meta
+      name="description"
+      content="Portal do Caminho da Fé em Campos do Jordão com roteiros, hospedagens, restaurantes, mapa interativo e custos médios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="index.html">Caminho da Fé | Campos</a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a data-page-link href="index.html">Home</a>
+          <a data-page-link href="roteiro.html">Roteiro</a>
+          <a data-page-link href="hospedagens.html">Hospedagens</a>
+          <a data-page-link href="restaurantes.html">Restaurantes</a>
+          <a data-page-link href="apoios.html">Apoios</a>
+          <a data-page-link href="dicas.html">Dicas</a>
+          <a data-page-link href="valores.html">Valores</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Guia não-oficial do trecho de Campos do Jordão</p>
+        <h1>Caminho da Fé com informação prática, mapa e parceiros locais.</h1>
+        <p class="lead">
+          O Caminho da Fé é uma rota de peregrinação que segue até Aparecida.
+          Aqui você encontra o trecho de Campos do Jordão com foco em logística
+          real: onde dormir, onde comer, quanto custa e como planejar.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="roteiro.html">Ver roteiro</a>
+          <a class="btn btn--ghost" href="#mapa">Abrir mapa interativo</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Acesso rápido</p>
+          <h2>Escolha o que você precisa agora</h2>
+        </div>
+        <div class="grid grid-3 quick-links">
+          <a href="roteiro.html">
+            <strong>Roteiro do trecho</strong>
+            Distâncias, tempo médio, apoio e dificuldade.
+          </a>
+          <a href="hospedagens.html">
+            <strong>Hospedagens</strong>
+            Pousadas, hostels, mosteiros e casas de peregrinos.
+          </a>
+          <a href="restaurantes.html">
+            <strong>Restaurantes</strong>
+            Refeições completas, lanches e cafés no caminho.
+          </a>
+          <a href="apoios.html">
+            <strong>Pontos de apoio</strong>
+            Apoio rápido, técnico e paradas essenciais do trecho.
+          </a>
+          <a href="dicas.html">
+            <strong>Dicas essenciais</strong>
+            Mochila, segurança, clima, apps úteis e preparação.
+          </a>
+          <a href="valores.html">
+            <strong>Quanto custa</strong>
+            Média de gastos por dia e simulador de orçamento.
+          </a>
+          <a href="#mapa">
+            <strong>Mapa interativo</strong>
+            Hospedagem, alimentação, apoio e pontos espirituais.
+          </a>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Trecho final</p>
+          <h2>Campos do Jordão -> Aparecida</h2>
+          <p class="section-muted">
+            Faixa comum de 62 km a 74 km, geralmente em 2 dias a pé, com
+            descida de altitude da Serra da Mantiqueira até o Vale do Paraíba.
+          </p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Dificuldade</h3>
+            <p>Moderada, com descidas longas e trechos íngremes.</p>
+          </article>
+          <article class="card">
+            <h3>Tempo médio</h3>
+            <p>A pé: 2 dias. Bike: alguns peregrinos completam em 1 dia.</p>
+          </article>
+          <article class="card">
+            <h3>Sinalização</h3>
+            <p>Setas amarelas do Caminho da Fé e apoio local em pontos-chave.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mapa" class="section map-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Mapa interativo</p>
+            <h2>Pontos úteis em Campos do Jordão</h2>
+          </div>
+          <div id="map-filters" class="map-controls"></div>
+          <div id="map-home"></div>
+          <p class="legend">
+            Cada ponto mostra foto, contato, avaliação e link direto para
+            WhatsApp e Google Maps.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Parceiros locais</p>
+          <h2>Destaques para hospedagem e alimentação</h2>
+        </div>
+        <div id="partner-highlights" class="partner-list"></div>
+      </section>
+
+      <section class="section container">
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Histórias do caminho</h3>
+            <p>
+              "A descida da serra exige cuidado, mas a chegada em Aparecida
+              compensa cada passo."
+            </p>
+            <p class="partner-meta">Carlos, peregrino de São José dos Campos</p>
+            <p>
+              "Fazer o trecho em família foi uma experiência de fé, silêncio e
+              união."
+            </p>
+            <p class="partner-meta">Ana e João, peregrinos de Campinas</p>
+          </article>
+          <article class="card">
+            <h3>Comentários dos peregrinos</h3>
+            <form id="comment-form">
+              <p>
+                <label for="name">Nome</label>
+                <input id="name" name="name" type="text" required />
+              </p>
+              <p>
+                <label for="city">Cidade</label>
+                <input id="city" name="city" type="text" />
+              </p>
+              <p>
+                <label for="message">Comentário</label>
+                <input id="message" name="message" type="text" required />
+              </p>
+              <button class="btn btn--primary" type="submit">Enviar comentário</button>
+            </form>
+            <div id="comment-list" class="grid" style="margin-top: 0.9rem"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="grid grid-2">
+          <article class="card">
+            <img
+              class="story-photo"
+              src="./Basilica_Nossa_Senhora_interior_altar.jpg"
+              alt="Interior da Basílica de Nossa Senhora Aparecida"
+              loading="lazy"
+            />
+          </article>
+          <article class="card">
+            <h3>Orações do peregrino</h3>
+            <p><strong>Nossa Senhora Aparecida:</strong> rogai por nós no caminho.</p>
+            <p><strong>Pai Nosso:</strong> oração de fortalecimento na jornada.</p>
+            <p><strong>Ave Maria:</strong> confiança e proteção em cada etapa.</p>
+            <p class="partner-meta">
+              As versões completas das orações podem ser adaptadas para o seu
+              grupo de peregrinação.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container">
+        <article class="ads-ready">
+          <h3>Área de Ads e parceiros patrocinados</h3>
+          <p class="section-muted">
+            Bloco pronto para AdSense e também para venda direta de destaque de
+            parceiros locais.
+          </p>
+          <div class="ads-box">
+            <script
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6760530044458854"
+              crossorigin="anonymous"
+            ></script>
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-6760530044458854"
+              data-ad-slot="3384687799"
+              data-ad-format="autorelaxed"
+            ></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Caminho da Fé | Campos do Jordão | Informações de referência. Confirme
+        disponibilidade e valores antes da viagem.
+      </div>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./scripts/app.js"></script>
+  </body>
+</html>
+
+

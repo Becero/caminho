@@ -1,0 +1,32 @@
+[
+  {
+    "id": "campista-campos",
+    "title": "Campista -> Campos do Jordão",
+    "distanceKm": 14,
+    "difficulty": "Moderada",
+    "averageTime": "4h a 6h (a pé)",
+    "elevationGain": "Subidas curtas e trechos de serra",
+    "supportPoints": "Lanchonete da Aline, Paradinha do Pita, Refúgio Campista",
+    "notes": "Trecho inicial com clima de montanha e variação térmica forte."
+  },
+  {
+    "id": "campos-gomeral",
+    "title": "Campos do Jordão -> Gomeral",
+    "distanceKm": 32,
+    "difficulty": "Moderada a alta",
+    "averageTime": "8h a 10h (a pé)",
+    "elevationGain": "Predomínio de descidas com trechos íngremes",
+    "supportPoints": "Pontos de apoio rurais sob consulta",
+    "notes": "Exige planejamento de água, alimentação e hospedagem antecipada."
+  },
+  {
+    "id": "gomeral-aparecida",
+    "title": "Gomeral -> Aparecida",
+    "distanceKm": 28,
+    "difficulty": "Moderada",
+    "averageTime": "7h a 9h (a pé)",
+    "elevationGain": "Descida gradual em direção ao Vale do Paraíba",
+    "supportPoints": "Pontos urbanos no trecho final",
+    "notes": "Chegada ao Santuário Nacional de Aparecida."
+  }
+]

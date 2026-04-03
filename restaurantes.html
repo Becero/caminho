@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurantes no Caminho da Fé | Campos do Jordão</title>
+    <meta
+      name="description"
+      content="Onde comer no Caminho da Fé em Campos do Jordão: restaurantes, cafés, lanches e pontos de apoio com mapa."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="index.html">Caminho da Fé | Campos</a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a data-page-link href="index.html">Home</a>
+          <a data-page-link href="roteiro.html">Roteiro</a>
+          <a data-page-link href="hospedagens.html">Hospedagens</a>
+          <a data-page-link href="restaurantes.html">Restaurantes</a>
+          <a data-page-link href="apoios.html">Apoios</a>
+          <a data-page-link href="dicas.html">Dicas</a>
+          <a data-page-link href="valores.html">Valores</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Alimentação</p>
+          <h1>Onde comer durante o trecho de Campos do Jordão</h1>
+          <p class="section-muted">
+            Listagem interativa com referências reais e fonte por estabelecimento.
+          </p>
+        </div>
+        <div id="listing-filters" class="filter-row"></div>
+        <div id="listing-root" class="partner-list" data-segment="alimentacao"></div>
+      </section>
+
+      <section class="section map-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Mapa de alimentação</p>
+            <h2>Restaurantes, lanches e apoio no percurso</h2>
+          </div>
+          <div id="restaurant-map-filters" class="map-controls"></div>
+          <div id="restaurant-map"></div>
+          <p class="legend">
+            Dados com base em fontes oficiais do Caminho da Fé e referências de
+            mapa público.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Antes da trilha</h3>
+            <p>Priorize café da manhã reforçado com carboidrato e hidratação.</p>
+          </article>
+          <article class="card">
+            <h3>Durante o dia</h3>
+            <p>
+              Faça pausas curtas para água, fruta, sanduíche e reposição de
+              energia.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Noite</h3>
+            <p>Combine refeição completa com descanso para recuperação muscular.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container">
+        <article class="ads-ready">
+          <h3>Publicidade e parceiros de alimentação</h3>
+          <div class="ads-box">
+            <script
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6760530044458854"
+              crossorigin="anonymous"
+            ></script>
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-6760530044458854"
+              data-ad-slot="3384687799"
+              data-ad-format="autorelaxed"
+            ></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Ajuste alimentação conforme seu condicionamento e orientação médica.
+      </div>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./scripts/app.js"></script>
+  </body>
+</html>
+
+

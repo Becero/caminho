@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quanto custa fazer o Caminho da Fé | Campos do Jordão</title>
+    <meta
+      name="description"
+      content="Valores médios para fazer o Caminho da Fé em Campos do Jordão: hospedagem, alimentação, extras e simulador de custo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="index.html">Caminho da Fé | Campos</a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a data-page-link href="index.html">Home</a>
+          <a data-page-link href="roteiro.html">Roteiro</a>
+          <a data-page-link href="hospedagens.html">Hospedagens</a>
+          <a data-page-link href="restaurantes.html">Restaurantes</a>
+          <a data-page-link href="apoios.html">Apoios</a>
+          <a data-page-link href="dicas.html">Dicas</a>
+          <a data-page-link href="valores.html">Valores</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Planejamento financeiro</p>
+          <h1>Quanto custa fazer o Caminho da Fé?</h1>
+          <p class="section-muted">
+            Use esta base para estimar o custo da sua peregrinação no trecho de
+            Campos do Jordão.
+          </p>
+        </div>
+        <div id="daily-average"></div>
+      </section>
+
+      <section class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Perfis de gasto</p>
+          <h2>Simulações por estilo de viagem</h2>
+        </div>
+        <div id="value-profiles" class="grid grid-3"></div>
+      </section>
+
+      <section class="section container">
+        <div class="calc-grid">
+          <article class="card calc-panel">
+            <h3>Simulador rápido</h3>
+            <label for="trip-days">Quantidade de dias</label>
+            <input id="trip-days" type="number" min="1" value="2" />
+
+            <label for="trip-reserve">Reserva extra (R$)</label>
+            <input id="trip-reserve" type="number" min="0" value="150" />
+
+            <div class="calc-result">
+              <p>Total estimado da viagem:</p>
+              <h2 id="trip-total">R$ 0</h2>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Dicas para reduzir custos</h3>
+            <p>Reserve hospedagem com antecedência e compare opções locais.</p>
+            <p>Leve snacks e água para evitar compras emergenciais.</p>
+            <p>
+              Considere dividir hospedagem em grupo para reduzir gasto diário.
+            </p>
+            <p class="section-muted">
+              Valores de referência. Podem variar por temporada e feriados.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container">
+        <article class="ads-ready">
+          <h3>Publicidade e parceiros de planejamento</h3>
+          <div class="ads-box">
+            <script
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6760530044458854"
+              crossorigin="anonymous"
+            ></script>
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-6760530044458854"
+              data-ad-slot="3384687799"
+              data-ad-format="autorelaxed"
+            ></ins>
+            <script>
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Transparência de preço é um diferencial para o peregrino.
+      </div>
+    </footer>
+
+    <script src="./scripts/app.js"></script>
+  </body>
+</html>
+
+
