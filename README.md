@@ -1,99 +1,81 @@
-# Portal Caminho da Fé - Campos do Jordão
+﻿# Portal Caminho da Fé - Campos do Jordão
 
-Portal multipágina focado em peregrinação + turismo local, com:
+Portal multipágina focado em peregrinação + turismo local, com mapa interativo, listagens de parceiros e agora com fluxo transacional para `avaliações`, `reservas` e `pagamentos` (modo mock).
 
-- Home com visão geral e mapa interativo
-- Página de roteiro por trechos
-- Página de hospedagens
-- Página de restaurantes
-- Página de dicas
-- Página de valores (com simulador)
-- Área pronta para Ads
-- Contato direto por WhatsApp nos parceiros
-
-## Estrutura do projeto
+## Estrutura
 
 - `index.html` (Home)
 - `roteiro.html`
-- `hospedagens.html`
+- `hospedagens.html` (inclui reservas, pagamentos e avaliações)
 - `restaurantes.html`
 - `apoios.html`
 - `dicas.html`
 - `valores.html`
-- `styles.css` (estilo global)
-- `scripts/app.js` (lógica das páginas)
-- `data/parceiros.json`
-- `data/pontos_mapa.json`
-- `data/roteiros.json`
-- `data/valores.json`
+- `pagamento-mock.html` (tela de simulação de pagamento)
+- `styles.css`
+- `scripts/app.js`
+- `data/*.json`
+- `backend/CaminhoDaFe.Api` (API ASP.NET Core + SQLite)
 
-## Como abrir localmente
+## Executar frontend
 
 ```powershell
 cd "c:\Users\Luis Guilherme\Desktop\Caminho da Fe"
 .\iniciar-site-utf8.bat
 ```
 
-Depois acesse:
+Acesse: `http://127.0.0.1:5501`
 
-- `http://127.0.0.1:5501`
+## Executar backend
 
-Observação:
+```powershell
+cd "c:\Users\Luis Guilherme\Desktop\Caminho da Fe\backend\CaminhoDaFe.Api"
+dotnet run
+```
 
-- O script `iniciar-site-utf8.bat` usa um servidor local com `charset=utf-8` explícito para evitar textos com acentuação quebrada.
+API padrão: `http://localhost:5136`
 
-## Como atualizar conteúdo
+## Endpoints principais
 
-### 1) Parceiros (hospedagem e alimentação)
+- `GET /api/health`
+- `GET /api/reviews/{partnerId}`
+- `GET /api/reviews/{partnerId}/summary`
+- `POST /api/reviews`
+- `POST /api/reservations`
+- `GET /api/reservations/{id}`
+- `GET /api/payments/{id}`
+- `POST /api/payments/{id}/confirm`
+- `POST /api/payments/{id}/fail`
 
-Arquivo: `data/parceiros.json`
+## Fluxos implementados
 
-Campos principais:
+### 1) Avaliações
 
-- `segment`: `hospedagem`, `alimentacao` ou `apoio`
-- `category`: ex. `Pousada`, `Hostel`, `Mosteiro`, `Restaurante`
-- `whatsapp`: somente números com DDI/DDD (ex.: `5512999999999`)
-- `mapLink`: link do Google Maps
+Na página `hospedagens.html`:
 
-### 2) Pontos do mapa interativo
+- selecionar hospedagem
+- enviar nota de 1 a 5 e comentário
+- consultar média e histórico em tempo real pela API
 
-Arquivo: `data/pontos_mapa.json`
+### 2) Reservas
 
-Campos principais:
+Na página `hospedagens.html`:
 
-- `type`: `hospedagem`, `restaurante`, `apoio`, `espiritual`
-- `lat` e `lng`
-- `photo`, `contact`, `rating`, `whatsapp`, `mapLink`
+- selecionar hospedagem (exceto mosteiro)
+- preencher dados de check-in, noites, hóspedes e valor total
+- criar reserva via API
 
-### 3) Roteiros
+### 3) Pagamentos (mock)
 
-Arquivo: `data/roteiros.json`
+Após criar reserva:
 
-Campos principais:
+- atualizar status de pagamento
+- confirmar pagamento
+- simular falha
+- abrir `pagamento-mock.html` com `paymentId`
 
-- distância
-- dificuldade
-- tempo médio
-- altimetria
-- pontos de apoio
+## Observações
 
-### 4) Valores e simulador
-
-Arquivo: `data/valores.json`
-
-Campos principais:
-
-- média diária (`hospedagem`, `alimentacao`, `extras`)
-- perfis de gasto por dia
-
-## SEO recomendado (próximo passo)
-
-- Publicar com domínio próprio
-- Criar sitemap e robots.txt
-- Integrar Search Console
-- Publicar artigos contínuos em `dicas.html`
-
-## Ads
-
-A Home já possui bloco visual para anúncios.
-Para produção, substitua o conteúdo da caixa pelo código oficial do Google AdSense.
+- O fluxo de pagamento está em `mock` para validação de jornada.
+- Próximo passo natural: trocar por gateway real (Mercado Pago, Stripe, etc.).
+- `app.js` usa como padrão `http://localhost:5136/api`, com override opcional por `window.CAMINHO_API_BASE` ou `localStorage.caminho_api_base`.

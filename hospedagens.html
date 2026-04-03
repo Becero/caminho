@@ -1,13 +1,13 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hospedagens no Caminho da Fé | Campos do Jordão</title>
+    <title>Hospedagens no Caminho da FÃ© | Campos do JordÃ£o</title>
     <meta
       name="description"
-      content="Onde ficar no Caminho da Fé em Campos do Jordão: pousadas, hostels, casas de peregrinos e mosteiro para visitação espiritual."
+      content="Onde ficar no Caminho da FÃ© em Campos do JordÃ£o: pousadas, hostels, casas de peregrinos e mosteiro para visitaÃ§Ã£o espiritual."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,8 +26,8 @@
   <body>
     <header class="site-header">
       <div class="container topbar">
-        <a class="brand" href="index.html">Caminho da Fé | Campos</a>
-        <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="index.html">Caminho da FÃ© | Campos</a>
+        <nav class="nav" aria-label="NavegaÃ§Ã£o principal">
           <a data-page-link href="index.html">Home</a>
           <a data-page-link href="roteiro.html">Roteiro</a>
           <a data-page-link href="hospedagens.html">Hospedagens</a>
@@ -43,10 +43,10 @@
       <section class="section container">
         <div class="section-header">
           <p class="eyebrow">Hospedagens</p>
-          <h1>Onde ficar em Campos do Jordão durante o Caminho da Fé</h1>
+          <h1>Onde ficar em Campos do JordÃ£o durante o Caminho da FÃ©</h1>
           <p class="section-muted">
-            Lista interativa por categoria com referências reais do trecho.
-            <strong>Mosteiro é visitação espiritual</strong>, não hospedagem
+            Lista interativa por categoria com referÃªncias reais do trecho.
+            <strong>Mosteiro Ã© visitaÃ§Ã£o espiritual</strong>, nÃ£o hospedagem
             convencional. Fontes exibidas em cada card.
           </p>
         </div>
@@ -63,9 +63,134 @@
           <div id="lodging-map-filters" class="map-controls"></div>
           <div id="lodging-map"></div>
           <p class="legend">
-            Mosteiro de São João: ponto de visitação espiritual (não hospedagem
+            Mosteiro de SÃ£o JoÃ£o: ponto de visitaÃ§Ã£o espiritual (nÃ£o hospedagem
             regular).
           </p>
+        </div>
+      </section>
+
+      <section id="reservas" class="section container">
+        <div class="section-header">
+          <p class="eyebrow">Fluxo de reservas</p>
+          <h2>Reserva com pagamento e confirmaÃ§Ã£o</h2>
+          <p class="section-muted">
+            MVP transacional para validar jornada completa: criar reserva,
+            acompanhar pagamento e confirmar status.
+          </p>
+          <p class="section-muted api-note">
+            API esperada em <code>http://localhost:5136/api</code>.
+          </p>
+        </div>
+        <div class="grid grid-2 flow-grid">
+          <article class="card">
+            <h3>Nova reserva</h3>
+            <form id="reservation-form">
+              <p>
+                <label for="reservation-partner">Hospedagem</label>
+                <select id="reservation-partner" name="partnerId" required></select>
+              </p>
+              <p>
+                <label for="reservation-name">Nome do peregrino</label>
+                <input id="reservation-name" name="pilgrimName" type="text" required />
+              </p>
+              <p>
+                <label for="reservation-email">E-mail</label>
+                <input id="reservation-email" name="email" type="email" required />
+              </p>
+              <p>
+                <label for="reservation-phone">Telefone / WhatsApp</label>
+                <input id="reservation-phone" name="phone" type="text" />
+              </p>
+              <p>
+                <label for="reservation-checkin">Data de check-in</label>
+                <input id="reservation-checkin" name="checkInDate" type="date" required />
+              </p>
+              <div class="grid grid-2">
+                <p>
+                  <label for="reservation-nights">Noites</label>
+                  <input id="reservation-nights" name="nights" type="number" min="1" value="1" required />
+                </p>
+                <p>
+                  <label for="reservation-guests">HÃ³spedes</label>
+                  <input id="reservation-guests" name="guests" type="number" min="1" value="1" required />
+                </p>
+              </div>
+              <p>
+                <label for="reservation-total">Valor total (R$)</label>
+                <input id="reservation-total" name="totalAmount" type="number" min="1" step="0.01" value="220" required />
+              </p>
+              <p>
+                <label for="reservation-notes">ObservaÃ§Ãµes</label>
+                <textarea id="reservation-notes" name="notes" rows="3"></textarea>
+              </p>
+              <button class="btn btn--primary" type="submit">Criar reserva</button>
+            </form>
+            <p id="reservation-status" class="flow-status">Aguardando envio da reserva.</p>
+          </article>
+
+          <article class="card">
+            <h3>Pagamento da reserva</h3>
+            <p class="section-muted">
+              Fluxo mock para validaÃ§Ã£o operacional. VocÃª pode trocar para
+              Mercado Pago ou Stripe no prÃ³ximo passo.
+            </p>
+            <div id="payment-summary" class="flow-summary">
+              Nenhuma reserva criada ainda.
+            </div>
+            <div class="cta-row">
+              <button id="payment-refresh-btn" class="btn btn--ghost btn--dark" type="button">
+                Atualizar status
+              </button>
+              <button id="payment-confirm-btn" class="btn btn--primary" type="button">
+                Confirmar pagamento
+              </button>
+              <button id="payment-fail-btn" class="btn btn--ghost btn--danger" type="button">
+                Simular falha
+              </button>
+            </div>
+            <p id="payment-status" class="flow-status">Sem pagamento iniciado.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="avaliacoes" class="section container">
+        <div class="section-header">
+          <p class="eyebrow">AvaliaÃ§Ãµes</p>
+          <h2>Notas e comentÃ¡rios por hospedagem</h2>
+          <p class="section-muted">
+            Coleta de avaliaÃ§Ãµes com mÃ©dia dinÃ¢mica para destacar qualidade dos parceiros.
+          </p>
+        </div>
+        <div class="grid grid-2 flow-grid">
+          <article class="card">
+            <h3>Enviar avaliaÃ§Ã£o</h3>
+            <form id="review-form">
+              <p>
+                <label for="review-partner">Hospedagem</label>
+                <select id="review-partner" name="partnerId" required></select>
+              </p>
+              <p>
+                <label for="review-author">Seu nome</label>
+                <input id="review-author" name="authorName" type="text" required />
+              </p>
+              <p>
+                <label for="review-rating">Nota (1 a 5)</label>
+                <input id="review-rating" name="rating" type="number" min="1" max="5" value="5" required />
+              </p>
+              <p>
+                <label for="review-comment">ComentÃ¡rio</label>
+                <textarea id="review-comment" name="comment" rows="4" required></textarea>
+              </p>
+              <button class="btn btn--primary" type="submit">Publicar avaliaÃ§Ã£o</button>
+            </form>
+            <p id="review-status" class="flow-status">Nenhuma aÃ§Ã£o realizada.</p>
+          </article>
+
+          <article class="card">
+            <h3>Resumo e histÃ³rico</h3>
+            <p id="review-summary" class="flow-summary">Carregando avaliaÃ§Ãµes...</p>
+            <div id="review-list" class="review-list"></div>
+          </article>
         </div>
       </section>
 
@@ -73,53 +198,32 @@
         <div class="grid grid-3">
           <article class="card">
             <h3>Pousadas</h3>
-            <p>Conforto e praticidade para banho, descanso e recuperação.</p>
+            <p>Conforto e praticidade para banho, descanso e recuperaÃ§Ã£o.</p>
           </article>
           <article class="card">
             <h3>Hostels</h3>
-            <p>Opção econômica com boa logística para peregrinos.</p>
+            <p>OpÃ§Ã£o econÃ´mica com boa logÃ­stica para peregrinos.</p>
           </article>
           <article class="card">
             <h3>Casas de peregrinos</h3>
             <p>Acolhimento simples e ambiente de caminho.</p>
           </article>
           <article class="card">
-            <h3>Mosteiro (visitação)</h3>
+            <h3>Mosteiro (visitaÃ§Ã£o)</h3>
             <p>
-              Diferencial espiritual do trecho: oração, silêncio e canto
-              gregoriano em horário de visita.
+              Diferencial espiritual do trecho: oraÃ§Ã£o, silÃªncio e canto
+              gregoriano em horÃ¡rio de visita.
             </p>
           </article>
         </div>
       </section>
 
-      <section class="section container">
-        <article class="ads-ready">
-          <h3>Publicidade e parceiros de hospedagem</h3>
-          <div class="ads-box">
-            <script
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6760530044458854"
-              crossorigin="anonymous"
-            ></script>
-            <ins
-              class="adsbygoogle"
-              style="display: block"
-              data-ad-client="ca-pub-6760530044458854"
-              data-ad-slot="3384687799"
-              data-ad-format="autorelaxed"
-            ></ins>
-            <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-          </div>
-        </article>
-      </section>
+      
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        Confirme preço, disponibilidade e horário diretamente com cada local.
+        Confirme preÃ§o, disponibilidade e horÃ¡rio diretamente com cada local.
       </div>
     </footer>
 
@@ -131,5 +235,6 @@
     <script src="./scripts/app.js"></script>
   </body>
 </html>
+
 
 

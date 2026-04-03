@@ -7,6 +7,8 @@ const MAP_TYPE = {
   espiritual: { label: "Espiritual", color: "#7d3f2a" },
 };
 
+const API_DEFAULT_BASE = "http://localhost:5136/api";
+
 function makePin(color) {
   return L.divIcon({
     className: "map-pin",
@@ -37,6 +39,32 @@ async function fetchJson(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Falha ao carregar ${path}`);
   return response.json();
+}
+
+function getApiBase() {
+  const configured =
+    window.CAMINHO_API_BASE ||
+    localStorage.getItem("caminho_api_base") ||
+    API_DEFAULT_BASE;
+  return String(configured).replace(/\/+$/, "");
+}
+
+async function apiRequest(path, options = {}) {
+  const endpoint = `${getApiBase()}${path}`;
+  const init = {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options,
+  };
+
+  const response = await fetch(endpoint, init);
+  if (!response.ok) {
+    const bodyText = await response.text();
+    throw new Error(bodyText || `Falha na API (${response.status})`);
+  }
+
+  if (response.status === 204) return null;
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 function markCurrentNav() {
@@ -430,6 +458,316 @@ async function renderListingPage() {
   draw("todos");
 }
 
+function toStatusLabel(value, labels) {
+  if (typeof value === "number") return labels[value] || String(value);
+  const normalized = String(value || "").toLowerCase();
+  const match = Object.entries(labels).find(
+    ([key]) => key.toLowerCase() === normalized
+  );
+  return match ? match[1] : String(value || "-");
+}
+
+function formatShortDate(value) {
+  if (!value) return "-";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString("pt-BR");
+}
+
+function writeStatus(node, message, isError = false) {
+  if (!node) return;
+  node.textContent = message;
+  node.style.borderColor = isError ? "#d59b84" : "#dfccb7";
+  node.style.background = isError ? "#fff0e8" : "#fffaf2";
+  node.style.color = isError ? "#7a3321" : "#6b5a4a";
+}
+
+async function initHospitalityFlows() {
+  const reservationForm = document.querySelector("#reservation-form");
+  const reviewForm = document.querySelector("#review-form");
+  if (!reservationForm && !reviewForm) return;
+
+  const reservationPartnerSelect = document.querySelector("#reservation-partner");
+  const reviewPartnerSelect = document.querySelector("#review-partner");
+  const reservationStatus = document.querySelector("#reservation-status");
+  const paymentStatus = document.querySelector("#payment-status");
+  const paymentSummary = document.querySelector("#payment-summary");
+  const refreshPaymentButton = document.querySelector("#payment-refresh-btn");
+  const confirmPaymentButton = document.querySelector("#payment-confirm-btn");
+  const failPaymentButton = document.querySelector("#payment-fail-btn");
+  const reviewStatus = document.querySelector("#review-status");
+  const reviewSummary = document.querySelector("#review-summary");
+  const reviewList = document.querySelector("#review-list");
+
+  const partners = await getPartnersWithPhotos();
+  const lodgingPartners = partners.filter((partner) => partner.segment === "hospedagem");
+  const reservablePartners = lodgingPartners.filter(
+    (partner) => !normalizeKey(partner.category).includes("mosteiro")
+  );
+
+  const createOptions = (items) =>
+    items
+      .map(
+        (item) =>
+          `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)}</option>`
+      )
+      .join("");
+
+  if (reservationPartnerSelect) {
+    reservationPartnerSelect.innerHTML = createOptions(reservablePartners);
+  }
+
+  if (reviewPartnerSelect) {
+    reviewPartnerSelect.innerHTML = createOptions(lodgingPartners);
+  }
+
+  const paymentStatusLabels = {
+    0: "Pendente",
+    1: "Pago",
+    2: "Falhou",
+    3: "Estornado",
+    pending: "Pendente",
+    paid: "Pago",
+    failed: "Falhou",
+    refunded: "Estornado",
+  };
+
+  const reservationStatusLabels = {
+    0: "Pendente",
+    1: "Confirmada",
+    2: "Cancelada",
+    pending: "Pendente",
+    confirmed: "Confirmada",
+    cancelled: "Cancelada",
+  };
+
+  const state = {
+    reservationId: null,
+    paymentId: null,
+  };
+
+  function setPaymentButtons(enabled) {
+    [refreshPaymentButton, confirmPaymentButton, failPaymentButton].forEach((button) => {
+      if (button) button.disabled = !enabled;
+    });
+  }
+
+  async function refreshPaymentState() {
+    if (!state.paymentId) {
+      writeStatus(paymentStatus, "Sem pagamento iniciado.");
+      return;
+    }
+
+    try {
+      const payment = await apiRequest(`/payments/${state.paymentId}`);
+      const label = toStatusLabel(payment.status, paymentStatusLabels);
+      const paidAt = payment.paidAtUtc ? formatShortDate(payment.paidAtUtc) : "-";
+      writeStatus(paymentStatus, `Status do pagamento: ${label} | Pago em: ${paidAt}`);
+    } catch (error) {
+      writeStatus(
+        paymentStatus,
+        `Erro ao consultar pagamento: ${error.message}`,
+        true
+      );
+    }
+  }
+
+  function fillReservationSummary(payload) {
+    if (!paymentSummary) return;
+    const reservationLabel = toStatusLabel(
+      payload.reservation?.status,
+      reservationStatusLabels
+    );
+    const paymentLabel = toStatusLabel(payload.payment?.status, paymentStatusLabels);
+    const paymentId = payload.payment?.id || "";
+    const paymentLink = paymentId
+      ? `<a href="./pagamento-mock.html?paymentId=${encodeURIComponent(
+          paymentId
+        )}" target="_blank" rel="noopener noreferrer">Abrir tela de pagamento</a>`
+      : "Sem link de pagamento";
+    paymentSummary.innerHTML = `
+      <strong>Reserva criada com sucesso.</strong><br/>
+      Reserva: ${escapeHtml(payload.reservation?.id || "-")}<br/>
+      Status reserva: ${escapeHtml(reservationLabel)}<br/>
+      Pagamento: ${escapeHtml(payload.payment?.id || "-")}<br/>
+      Status pagamento: ${escapeHtml(paymentLabel)}<br/>
+      ${paymentLink}
+    `;
+  }
+
+  if (reservationForm) {
+    const checkInInput = reservationForm.elements.checkInDate;
+    if (checkInInput) {
+      const tomorrow = new Date(Date.now() + 86400000);
+      checkInInput.value = tomorrow.toISOString().split("T")[0];
+    }
+
+    reservationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const payload = {
+        partnerId: reservationForm.elements.partnerId.value,
+        pilgrimName: reservationForm.elements.pilgrimName.value.trim(),
+        email: reservationForm.elements.email.value.trim(),
+        phone: reservationForm.elements.phone.value.trim(),
+        checkInDate: reservationForm.elements.checkInDate.value,
+        nights: Number(reservationForm.elements.nights.value),
+        guests: Number(reservationForm.elements.guests.value),
+        notes: reservationForm.elements.notes.value.trim(),
+        totalAmount: Number(reservationForm.elements.totalAmount.value),
+      };
+
+      try {
+        writeStatus(reservationStatus, "Enviando reserva...");
+        const result = await apiRequest("/reservations", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+
+        state.reservationId = result.reservation?.id || null;
+        state.paymentId = result.payment?.id || null;
+        fillReservationSummary(result);
+        setPaymentButtons(Boolean(state.paymentId));
+        writeStatus(
+          reservationStatus,
+          `Reserva criada: ${result.reservation?.id || "-"}.`
+        );
+        await refreshPaymentState();
+      } catch (error) {
+        writeStatus(
+          reservationStatus,
+          `Falha ao criar reserva: ${error.message}`,
+          true
+        );
+      }
+    });
+  }
+
+  if (refreshPaymentButton) {
+    refreshPaymentButton.addEventListener("click", async () => {
+      await refreshPaymentState();
+    });
+  }
+
+  if (confirmPaymentButton) {
+    confirmPaymentButton.addEventListener("click", async () => {
+      if (!state.paymentId) return;
+      try {
+        const payment = await apiRequest(`/payments/${state.paymentId}/confirm`, {
+          method: "POST",
+          body: JSON.stringify({ providerReference: `MANUAL-${Date.now()}` }),
+        });
+        const label = toStatusLabel(payment.status, paymentStatusLabels);
+        writeStatus(paymentStatus, `Pagamento confirmado. Status atual: ${label}`);
+      } catch (error) {
+        writeStatus(
+          paymentStatus,
+          `Falha ao confirmar pagamento: ${error.message}`,
+          true
+        );
+      }
+    });
+  }
+
+  if (failPaymentButton) {
+    failPaymentButton.addEventListener("click", async () => {
+      if (!state.paymentId) return;
+      try {
+        const payment = await apiRequest(`/payments/${state.paymentId}/fail`, {
+          method: "POST",
+        });
+        const label = toStatusLabel(payment.status, paymentStatusLabels);
+        writeStatus(paymentStatus, `Falha registrada. Status atual: ${label}`);
+      } catch (error) {
+        writeStatus(
+          paymentStatus,
+          `Falha ao registrar pagamento: ${error.message}`,
+          true
+        );
+      }
+    });
+  }
+
+  async function loadReviews(partnerId) {
+    if (!partnerId) return;
+
+    try {
+      const [summary, reviews] = await Promise.all([
+        apiRequest(`/reviews/${partnerId}/summary`),
+        apiRequest(`/reviews/${partnerId}`),
+      ]);
+
+      if (reviewSummary) {
+        reviewSummary.textContent = `Média: ${summary.averageRating.toFixed(
+          2
+        )} | Total: ${summary.totalReviews} avaliações`;
+      }
+
+      if (reviewList) {
+        if (!reviews.length) {
+          reviewList.innerHTML =
+            '<article class="review-item"><p>Ainda não há avaliações para esta hospedagem.</p></article>';
+        } else {
+          reviewList.innerHTML = reviews
+            .map(
+              (review) => `
+              <article class="review-item">
+                <strong>${escapeHtml(review.authorName)}</strong>
+                <span class="review-meta">Nota ${escapeHtml(
+                  review.rating
+                )} | ${formatShortDate(review.createdAtUtc)}</span>
+                <p>${escapeHtml(review.comment)}</p>
+              </article>
+            `
+            )
+            .join("");
+        }
+      }
+    } catch (error) {
+      if (reviewSummary) {
+        reviewSummary.textContent = `Erro ao carregar avaliações: ${error.message}`;
+      }
+      if (reviewList) {
+        reviewList.innerHTML = "";
+      }
+    }
+  }
+
+  if (reviewPartnerSelect) {
+    reviewPartnerSelect.addEventListener("change", () =>
+      loadReviews(reviewPartnerSelect.value)
+    );
+    await loadReviews(reviewPartnerSelect.value);
+  }
+
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const payload = {
+        partnerId: reviewForm.elements.partnerId.value,
+        authorName: reviewForm.elements.authorName.value.trim(),
+        rating: Number(reviewForm.elements.rating.value),
+        comment: reviewForm.elements.comment.value.trim(),
+      };
+
+      try {
+        writeStatus(reviewStatus, "Enviando avaliação...");
+        await apiRequest("/reviews", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        writeStatus(reviewStatus, "Avaliação publicada com sucesso.");
+        reviewForm.elements.comment.value = "";
+        await loadReviews(payload.partnerId);
+      } catch (error) {
+        writeStatus(reviewStatus, `Falha ao enviar avaliação: ${error.message}`, true);
+      }
+    });
+  }
+
+  setPaymentButtons(false);
+}
+
 async function renderRoutes() {
   const host = document.querySelector("#route-root");
   if (!host) return;
@@ -580,6 +918,7 @@ async function boot() {
   await initSupportMap().catch(console.error);
   await renderHomePartners().catch(console.error);
   await renderListingPage().catch(console.error);
+  await initHospitalityFlows().catch(console.error);
   await renderRoutes().catch(console.error);
   await renderValues().catch(console.error);
   initComments();

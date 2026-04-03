@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #f7f2e9;
   --paper: #fffdf9;
   --text: #2a2119;
@@ -168,6 +168,18 @@ h2 {
 .btn--ghost {
   border-color: rgba(255, 255, 255, 0.55);
   color: #fff;
+}
+
+.btn--dark {
+  border-color: #cbb8a4;
+  color: var(--text);
+  background: #fff;
+}
+
+.btn--danger {
+  border-color: #ba5f41;
+  color: #8e3b21;
+  background: #fff;
 }
 
 .section {
@@ -384,7 +396,7 @@ h2 {
   color: var(--muted);
 }
 
-/* BOTÕES SEMPRE NO FINAL */
+/* BOTÃ•ES SEMPRE NO FINAL */
 .link-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -426,29 +438,6 @@ h2 {
   border-radius: 14px;
   border: 1px solid var(--line);
   object-fit: cover;
-  min-height: 250px;
-}
-
-.ads-ready {
-  border: 2px dashed #d3b497;
-  border-radius: 18px;
-  padding: 1rem;
-  background: #fffdf8;
-}
-
-.ads-box {
-  min-height: 250px;
-  display: block;
-  border: 2px dashed #d7bea4;
-  border-radius: 12px;
-  color: var(--muted);
-  padding: 0.7rem;
-  margin-top: 0.7rem;
-  background: #fff;
-}
-
-.ads-box .adsbygoogle {
-  width: 100%;
   min-height: 250px;
 }
 
@@ -498,12 +487,65 @@ form label {
 }
 
 form input,
+form select,
 form textarea {
   width: 100%;
   border-radius: 10px;
   border: 1px solid #d7c4b1;
   padding: 0.45rem 0.55rem;
   font-family: "Fraunces", serif;
+}
+
+.api-note code {
+  background: #f4ecdf;
+  border: 1px solid #dfccb7;
+  border-radius: 8px;
+  padding: 0.1rem 0.35rem;
+}
+
+.flow-grid .card {
+  min-height: 100%;
+}
+
+.flow-status {
+  margin-top: 0.8rem;
+  border: 1px solid #dfccb7;
+  background: #fffaf2;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  color: var(--muted);
+}
+
+.flow-summary {
+  margin: 0.6rem 0 0.9rem;
+  border: 1px solid #dfccb7;
+  border-radius: 10px;
+  background: #fffaf2;
+  padding: 0.75rem;
+}
+
+.review-list {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.review-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.6rem 0.7rem;
+}
+
+.review-item p {
+  margin: 0.25rem 0 0;
+}
+
+.review-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .calc-result {
@@ -644,3 +686,4 @@ form textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+

@@ -1,0 +1,139 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagamento Mock | Caminho da Fé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <a class="brand" href="index.html">Caminho da Fé | Campos</a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="index.html">Home</a>
+          <a href="hospedagens.html">Hospedagens</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section container">
+      <div class="section-header">
+        <p class="eyebrow">Pagamento mock</p>
+        <h1>Simulação de pagamento da reserva</h1>
+        <p class="section-muted">
+          Página de validação do fluxo transacional. API padrão:
+          <code>http://localhost:5136/api</code>.
+        </p>
+      </div>
+
+      <article class="card">
+        <p id="payment-page-summary" class="flow-summary">Carregando pagamento...</p>
+        <div class="cta-row">
+          <button id="mock-refresh" class="btn btn--ghost btn--dark" type="button">Atualizar</button>
+          <button id="mock-confirm" class="btn btn--primary" type="button">Confirmar pagamento</button>
+          <button id="mock-fail" class="btn btn--ghost btn--danger" type="button">Simular falha</button>
+        </div>
+        <p id="payment-page-status" class="flow-status">Aguardando ação.</p>
+      </article>
+    </main>
+
+    <script>
+      (function () {
+        const API_BASE = (window.CAMINHO_API_BASE || localStorage.getItem("caminho_api_base") || "http://localhost:5136/api").replace(/\/+$/, "");
+        const params = new URLSearchParams(window.location.search);
+        const paymentId = params.get("paymentId");
+
+        const summary = document.querySelector("#payment-page-summary");
+        const status = document.querySelector("#payment-page-status");
+        const refreshButton = document.querySelector("#mock-refresh");
+        const confirmButton = document.querySelector("#mock-confirm");
+        const failButton = document.querySelector("#mock-fail");
+
+        function write(message, isError) {
+          status.textContent = message;
+          status.style.borderColor = isError ? "#d59b84" : "#dfccb7";
+          status.style.background = isError ? "#fff0e8" : "#fffaf2";
+          status.style.color = isError ? "#7a3321" : "#6b5a4a";
+        }
+
+        function statusLabel(value) {
+          const map = {
+            pending: "Pendente",
+            paid: "Pago",
+            failed: "Falhou",
+            refunded: "Estornado"
+          };
+          const key = String(value || "").toLowerCase();
+          return map[key] || value || "-";
+        }
+
+        async function request(path, options) {
+          const response = await fetch(`${API_BASE}${path}`, {
+            headers: { "Content-Type": "application/json" },
+            ...(options || {})
+          });
+
+          if (!response.ok) {
+            const text = await response.text();
+            throw new Error(text || `Erro (${response.status})`);
+          }
+
+          const text = await response.text();
+          return text ? JSON.parse(text) : null;
+        }
+
+        async function loadPayment() {
+          if (!paymentId) {
+            summary.textContent = "paymentId não informado na URL.";
+            write("Inclua ?paymentId=<id> para testar.", true);
+            return;
+          }
+
+          try {
+            const payment = await request(`/payments/${paymentId}`);
+            summary.innerHTML = `<strong>Pagamento:</strong> ${payment.id}<br/><strong>Valor:</strong> R$ ${Number(payment.amount || 0).toFixed(2)}<br/><strong>Status:</strong> ${statusLabel(payment.status)}`;
+            write("Dados atualizados com sucesso.", false);
+          } catch (error) {
+            write(`Falha ao carregar pagamento: ${error.message}`, true);
+          }
+        }
+
+        refreshButton.addEventListener("click", loadPayment);
+
+        confirmButton.addEventListener("click", async () => {
+          if (!paymentId) return;
+          try {
+            await request(`/payments/${paymentId}/confirm`, {
+              method: "POST",
+              body: JSON.stringify({ providerReference: `MOCK-PAGE-${Date.now()}` })
+            });
+            write("Pagamento confirmado.", false);
+            await loadPayment();
+          } catch (error) {
+            write(`Erro ao confirmar: ${error.message}`, true);
+          }
+        });
+
+        failButton.addEventListener("click", async () => {
+          if (!paymentId) return;
+          try {
+            await request(`/payments/${paymentId}/fail`, { method: "POST" });
+            write("Falha registrada.", false);
+            await loadPayment();
+          } catch (error) {
+            write(`Erro ao registrar falha: ${error.message}`, true);
+          }
+        });
+
+        loadPayment();
+      })();
+    </script>
+  </body>
+</html>
